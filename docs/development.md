@@ -425,7 +425,9 @@ gains a `CONFIG` entry is asked for with no change to the wizard.
 - **Windows updater.** The menu item "Make a Windows updater (.exe)" (`--action exe`) opens no
   port: it writes a copy of the vendor updater carrying the built image into `build/out`
   (`stock.rebuild_updater`, through `stc_release.rebuild_exe`), unpacks it again and requires
-  the image back byte for byte. It needs the vendor `.exe` in `original/`. See "Windows
+  the image back byte for byte. It also switches the updater's UI to English
+  (`stc_release.english_ui`, record 0xFC; see the container note in
+  [hardware.md](hardware.md)); every other record is kept. It needs the vendor `.exe` in `original/`. See "Windows
   updater" above for what may be done with the result.
 - **Tests.** `python3 tools/run_tests.py installer` runs `tools/installer/test_installer.py`:
   the config API, port filtering, stock detection, the bundle's contents, and unattended

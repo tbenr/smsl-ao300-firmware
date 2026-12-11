@@ -136,7 +136,14 @@ emulator coverage are.
 
 - Container obfuscation: fixed-key byte cipher, key 0x4C, permutation table inside the
   updater. Records are `0x70, type, u16 checksum, u32 length, data`; the checksum is the
-  negated byte sum. Record 0xFF is the flash image.
+  negated byte sum. Record 0xFF is the flash image. Record 0x02 is the project's build time
+  (Unix seconds; VER0A5: 15 Dec 2023). Record 0xFC is the updater's UI, NUL-separated GBK
+  strings: field 0 is the language (the updater compares it with `CH` at VA 0x4151EC and
+  prints everything in English otherwise; every message is built into the `.exe` in both
+  languages), fields 1-4, 6 and 10 are the window title, the button and label texts and the
+  note. VER0A5 ships with `CH`, so its UI is Chinese despite the `_EN` in its name. SMSL's
+  Chinese and English AO300 PRO updaters are the same program; their containers differ only
+  in these fields and in record 0x02.
 - IR path: NEC decoder in the INT0 handler (0x2681) stores the command byte at RAM 0x6A;
   `ir_cmd_to_key` (0x5D10) maps it through the 15-byte table at 0x9398; the dispatcher
   (0x0BB4) switches on the result through a Keil switch helper at 0x2072. The decoder times

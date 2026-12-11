@@ -73,14 +73,19 @@ def updater(folder):
     return None
 
 
+UPDATER_TITLE = "AO300 Upgrade Tool - custom firmware"
+
+
 def rebuild_updater(vendor_exe, image_path, out_exe):
     """A Windows updater carrying the image: a copy of the vendor's .exe with its firmware record
-    replaced (stc_release.rebuild_exe). The vendor file is only read. The result is unpacked
+    replaced (stc_release.rebuild_exe) and its UI in English (stc_release.english_ui: SMSL's
+    VER0A5 updater speaks Chinese). The vendor file is only read. The result is unpacked
     again and must give back the image byte for byte."""
     image = open(image_path, "rb").read()
     table, blob = stc_release.load(vendor_exe)
     recs, trailer = stc_release.records(stc_release.decrypt(table, blob))
-    recs = [(typ, image if typ == 0xFF else data) for typ, data in recs]
+    recs = [(typ, image if typ == 0xFF else stc_release.english_ui(data, UPDATER_TITLE) if typ == 0xFC else data)
+            for typ, data in recs]
     os.makedirs(os.path.dirname(os.path.abspath(out_exe)), exist_ok=True)
     stc_release.rebuild_exe(vendor_exe, stc_release.encrypt(table, stc_release.build(recs, trailer)), out_exe)
     if image_of(out_exe) != image:
