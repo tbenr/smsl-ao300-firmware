@@ -294,7 +294,7 @@ def make_updater(bin_path):
     out = stock.rebuild_updater(vendor, bin_path, bin_path[:-4] + ".exe")
     print("\nWindows updater: %s (%d bytes)" % (os.path.relpath(out, ROOT), os.path.getsize(out)))
     print("Copy it to the Windows PC the amp is connected to and use it like SMSL's updater: start it,\n"
-          "click its start button, then put the amp in STANDBY and press SOURCE on the remote.\n"
+          "click Upgrade, then put the amp in STANDBY and press SOURCE on the remote.\n"
           "It carries the image built above. It runs none of this installer's chip checks: use it\n"
           "only on an AO300. It contains SMSL's program and firmware code: keep it for your own amp,\n"
           "do not share or publish it.")

@@ -82,9 +82,10 @@ The amp's RESET menu page shows which firmware is running: `v1.4 tbenr` and a bu
 
 If the amp is connected to a Windows PC, choose **Make a Windows updater (.exe)** in the
 menu instead of Flash. The installer writes an `.exe` next to your image in `build/out`: a
-copy of SMSL's updater that carries your firmware instead of the stock one. Copy it to the
-Windows PC and use it exactly like SMSL's updater: start it, click its start button, then
-put the amp in standby and press Source on the remote.
+copy of SMSL's updater that carries your firmware instead of the stock one. SMSL's updater
+speaks Chinese; the copy speaks English. Copy it to the Windows PC and use it like SMSL's
+updater: start it, click **Upgrade**, then put the amp in standby and press Source on the
+remote.
 
 - It needs SMSL's `.exe` in the `original` folder (a bare `flash.bin` is not enough).
 - It contains SMSL's program and firmware code: it is for your own amp. Do not share or

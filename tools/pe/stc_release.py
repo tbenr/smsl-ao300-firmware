@@ -96,6 +96,35 @@ def build(recs, trailer):
     return bytes(out + trailer)
 
 
+# Record 0xFC holds the updater's UI as NUL-separated GBK strings. Field 0 selects the
+# language of everything the program prints: at VA 0x4151EC the updater compares it with
+# "CH" and keeps Chinese on a match, English otherwise; every log message is built into the
+# .exe in both languages. Fields 1-4, 6 and 10 are the window title, the buttons, the device
+# ID labels and the note. SMSL's Chinese and English AO300 PRO V1.21 updaters are the same
+# program and differ in their containers only by these fields and a build timestamp
+# (record 0x02), so changing them is all SMSL itself does to switch languages.
+UI_LANG, UI_TITLE, UI_UPGRADE, UI_DEVICE_ID, UI_NOTE, UI_REUPGRADE, UI_DEVICE_ID2 = 0, 1, 2, 3, 4, 6, 10
+
+ENGLISH_NOTE = ("Note:\r\n\r\n"
+                "    1. Connect the amp to this computer with its USB cable.\r\n"
+                "    2. The highest / lowest baud rate normally needs no setting.\r\n"
+                "       If the serial speed does not match this program,\r\n"
+                "       set both to 2400 or 4800.\r\n"
+                "    3. Click Upgrade first, then put the amp in standby and\r\n"
+                "       press Source on the remote, or unplug the amp's mains\r\n"
+                "       and plug it back in.\r\n")
+
+
+def english_ui(data, title):
+    """Record 0xFC with the English UI and `title` as the window title; every other field kept."""
+    fields = data.split(b'\0')
+    assert len(fields) > UI_DEVICE_ID2 and fields[UI_LANG] in (b'CH', b'EN'), 'not an STC-ISP UI record'
+    for i, text in ((UI_LANG, 'EN'), (UI_TITLE, title), (UI_UPGRADE, 'Upgrade'), (UI_DEVICE_ID, 'Device ID'),
+                    (UI_NOTE, ENGLISH_NOTE), (UI_REUPGRADE, 'Re-Upgrade'), (UI_DEVICE_ID2, 'Device ID2')):
+        fields[i] = text.encode('ascii')
+    return b'\0'.join(fields)
+
+
 def main():
     if len(sys.argv) == 4 and sys.argv[1] == 'unpack':
         table, blob = load(sys.argv[2])

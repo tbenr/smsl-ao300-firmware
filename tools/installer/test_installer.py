@@ -245,6 +245,41 @@ class UpdaterTest(unittest.TestCase):
         self.assertEqual(stock.image_of(out), image)
         self.assertEqual(stock.sha256_file(VENDOR_EXE), before)
 
+    @unittest.skipUnless(os.path.isfile(VENDOR_EXE), "needs the vendor updater")
+    def test_rebuilt_updater_speaks_english_and_keeps_every_other_record(self):
+        import struct
+        import stc_release
+        src = os.path.join(self.dir, "image.bin")
+        open(src, "wb").write(bytes([0x02, 0x44, 0x9F]) + bytes(1000))
+        out = stock.rebuild_updater(VENDOR_EXE, src, os.path.join(self.dir, "custom.exe"))
+        def unpack(exe):
+            table, blob = stc_release.load(exe)
+            plain = stc_release.decrypt(table, blob)
+            return plain, stc_release.records(plain)
+        _, (old, old_trailer) = unpack(VENDOR_EXE)
+        plain, (new, new_trailer) = unpack(out)
+        self.assertEqual([t for t, _ in new], [t for t, _ in old])
+        self.assertEqual(new_trailer, old_trailer)
+        for (typ, data), (_, was) in zip(new, old):
+            if typ not in (0xFF, 0xFC):
+                self.assertEqual(data, was, "record 0x%02X changed" % typ)
+        i = 4                                                   # every record's checksum still holds
+        while i < len(plain) and plain[i] == 0x70:
+            ln = struct.unpack_from("<I", plain, i + 4)[0]
+            self.assertEqual(sum(plain[i:i + 8 + ln]) & 0xFF, 0, "checksum of record 0x%02X" % plain[i + 1])
+            i += 8 + ln
+        ui, was = dict(new)[0xFC].split(b"\0"), dict(old)[0xFC].split(b"\0")
+        self.assertEqual(was[0], b"CH")
+        self.assertEqual(ui[0], b"EN")                          # the language switch at VA 0x4151EC
+        self.assertEqual(ui[1], stock.UPDATER_TITLE.encode())
+        self.assertEqual([ui[i] for i in (2, 3, 6, 10)], [b"Upgrade", b"Device ID", b"Re-Upgrade", b"Device ID2"])
+        self.assertTrue(ui[4].startswith(b"Note:"))
+        ui[4].decode("ascii")
+        self.assertEqual(len(ui), len(was))
+        for i, (a, b) in enumerate(zip(ui, was)):
+            if i not in (0, 1, 2, 3, 4, 6, 10):
+                self.assertEqual(a, b, "UI field %d changed" % i)
+
     @unittest.skipUnless(os.path.isfile(VENDOR_EXE) and os.path.isfile(features.STOCK_IMAGE), "needs the vendor updater")
     def test_installer_action_exe_writes_the_updater_next_to_the_image(self):
         import subprocess
