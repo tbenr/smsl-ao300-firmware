@@ -26,7 +26,7 @@ theirs. Shas are the first eight digits of the image's sha256; the full values a
 | Phosphor Panel | home, volume page, fades; the dot-matrix name reads well | pp1, 2026-10-10 | pp2, 2026-10-10 | — |
 | auto-switch, stage 1 | from Optical with nothing playing, the amp went to HDMI about a second after the TV woke | as1, 2026-10-05 | as1, 2026-10-05 | yes (as1) |
 | probe | the register dump arrives as the emulator predicted; the amp is unaffected | pr2, 2026-10-05 | pr3, 2026-10-05 | yes (pr1 to pr3) |
-| fix-uart-overflow (another owner's amp, their report) | the eight bytes of its README's check, in standby: volume 5 with the firmware the amp had before, volume 11 kept with the fix; sound, format and sample rate over USB as they should be; with SignalRGB running and USB connected it stayed in standby and woke with its settings, a couple of tries | uo1, 2026-12-31 | uo1, 2026-12-31 | yes |
+| fix-uart-overflow (another owner's amp, their report) | the eight bytes of its README's check, in standby: volume 5 with the firmware the amp had before, volume 11 kept with the fix; sound, format and sample rate over USB as they should be; with SignalRGB running and USB connected it stayed in standby and woke with its settings, a couple of tries; a couple of starts at the switch on the back with USB connected, as they should be | uo1, 2026-12-31 | uo1, 2026-12-31 | yes |
 
 ## B. Images flashed
 
