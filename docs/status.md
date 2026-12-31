@@ -68,7 +68,8 @@ hn17.
 ## C. Built and emulator-verified, no flash on record
 
 - **Standalone fixes:** direct-select ds2 to ds4, fast2, fast3, fix-auto-off aof1 to aof3,
-  strings str1 to str3, start-volume sv1, fix-volume-pop vp1, fix-menu-input mi1.
+  strings str1 to str3, start-volume sv1, fix-volume-pop vp1, fix-menu-input mi1,
+  fix-uart-overflow uo1 (in no theme yet, so its code has not been on an amp at all).
 - **House Numerals:** hn2, hn3, hn4, hn6, hn6.1, hn14 (as that image), hn18.
 - **Phosphor Panel:** pp3, pp4. pp4 is pp2 rebuilt on direct-select ds3 and then ds4; nothing
   of the theme changed.

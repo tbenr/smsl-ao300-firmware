@@ -441,8 +441,8 @@ public class SmslAo300Labels extends GhidraScript {
         {0x3B, "g_bt_enable_hi"},  {0x3C, "g_bt_enable_lo"},  // 200 ticks from input_set_hw on Bluetooth (else 0); when it runs out (0x3449) expander pin 0x10 goes high
         {0x73, "g_xmos_rate"},     // second byte of the XMOS message, rate index 1..12 (xmos_format_take)
         {0x76, "g_uart_byte0"},    {0x77, "g_uart_byte1"},    // uart1_isr: the message bytes before the 0xFF terminator
-        {0x78, "g_uart_valid"},    // 0xFF after a terminator; a third message byte would overwrite it
-        {0x79, "g_uart_index_hi"}, {0x7A, "g_uart_index_lo"},
+        {0x78, "g_uart_valid"},    // 0xFF after a terminator; a third message byte overwrites it
+        {0x79, "g_uart_index_hi"}, {0x7A, "g_uart_index_lo"}, // no limit in stock: a fourth and a fifth byte land here, the sixth where the index then points (fix-uart-overflow)
         {0x7E, "g_format_tag_drawn"},
         // features/auto-switch, XDATA 0x01D0..0x01D6: phase (AUX), hdmi raw, bt raw, hdmi count, bt count, active bits, armed  // home_draw_format_tag: the format (0x3D) its tag shows; the box is cleared when it changes
     };

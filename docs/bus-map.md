@@ -233,19 +233,21 @@ enables are the only pins that move.
 
 `uart1_init` (0x59ED): 115200 baud, receive only. `standby_power_step` (0x55BC) moves it
 with the power state: header pins P3.0/P3.1 in standby, P3.6 (the XMOS) while the amp is
-on. The handler (`uart1_isr`, 0x55F2) keeps two bytes: 0xFF ends a message, resets the
-index and marks the buffer valid (RAM 0x78 = 0xFF); other bytes go to RAM 0x76, 0x77.
+on. The handler (`uart1_isr`, 0x55F2) has a buffer of two bytes: 0xFF ends a message, resets
+the index and marks the buffer valid (RAM 0x78 = 0xFF); other bytes go to RAM 0x76, 0x77 and,
+as the index has no limit, on from there. The fifth byte in a row overwrites the index (0x7A)
+itself, and the next ones go wherever it then points.
 
 The only reader is `xmos_format_take` (0x408B), called from the format poll on USB,
 optical and coaxial: with the buffer valid it copies the two bytes (format class, rate
-index 1 to 12) for the format tag and status line. So an XMOS message is `class, rate,
-0xFF`.
+index 1 to 12) for the format tag, the status line and the DAC's setup (`format_poll`,
+0x4638). So an XMOS message is `class, rate, 0xFF`.
 
-In standby the handler still runs on the header pins, but nothing reads the buffer there.
-There is no service or factory protocol on the header. Bytes sent to the header in
-standby would only show up as a wrong format tag on USB until the XMOS sends its next
-message. The firmware never transmits; with the amp on, the UART's transmit pin is P3.7,
-the bus data line.
+There is no service or factory protocol on the header, but in standby the handler still
+runs on its pins, and what arrives there is not harmless: a few bytes without a 0xFF overwrite
+other variables, and a finished message is taken as the format at the next power-on, until
+the XMOS sends its own. `features/fix-uart-overflow` has the details and a fix. The firmware
+never transmits; with the amp on, the UART's transmit pin is P3.7, the bus data line.
 
 ## Remote keys cleared up
 
