@@ -71,7 +71,9 @@ out of range looks like: `settings_load_eeprom` makes it 10, two past the end of
 0x9241, where the text "BT CLEAR" holds the bytes 20 43.
 
 SignalRGB's log does not show what it sends, so the link to this bug is inferred from the log
-and from the emulator, where data for such a strip gives the same faults.
+and from the emulator, where data for such a strip gives the same faults. With the fix, the same
+amp stayed in standby and woke with its settings while SignalRGB was running, in a couple of
+tries on 2026-12-31. Starts at the switch on the back have not been tried again yet.
 
 ## The fix
 
