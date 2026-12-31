@@ -16,6 +16,8 @@
     in standby and on every page;
   * whole firmware from reset, on models of the EEPROM and the I2C bus, base and fix side by side:
       - six bytes on the update port in standby switch the base on, and not the fix;
+      - the check for a real amp (README.md): eight bytes in standby set the base's volume to 5
+        and change no other setting, and nothing on the fix;
       - a finished DSD message there (02 02 FF, no overflow) makes the base set the DAC up for
         DSD at the next power-on, and not the fix;
       - LED strip data (60 random colours, 30 times a second) in standby and during a cold
@@ -51,6 +53,7 @@ UPDATE_PORT, XMOS = 0x00, 0x40       # P_SW1 bits 7:6: UART1 on P3.0/P3.1, or on
 CLASS, RATE, VALID, INDEX_HI, INDEX = 0x76, 0x77, 0x78, 0x79, 0x7A
 END = 0xFF                           # the byte that ends a message
 POWER, FORMAT_CODE = 0x4F, 0x4E      # power state; what format_poll last set the DAC up for
+VOLUME = 0x31                        # speaker volume
 STACK = 0x88                         # SP as set by the firmware
 # what a handler call may touch besides its buffer: R0 and R7 of bank 1, and the stack
 SCRATCH = {0x08, 0x0F} | set(range(STACK + 1, STACK + 5))
@@ -66,6 +69,9 @@ BYTE_CLOCKS = CLOCK_HZ * 10 // 115200    # one byte on the wire: 8N1 at 115200 b
 LEDS, FPS = 60, 30
 # the fifth byte lands on the index; +1, and the sixth goes to 0x76 + that: the power state
 SWITCH_ON = bytes([1, 2, 3, 4, (POWER - CLASS - 1) & 0xFF, 1])
+# the same with a harmless target, to check a real amp: speaker volume 5. The first end byte closes
+# whatever came before, the last one sets the index back. 01 00 is what the XMOS sends when idle
+VOLUME_5 = bytes([END, 1, 0, 3, 4, (VOLUME - CLASS - 1) & 0xFF, 5, END])
 
 fails = []
 
@@ -378,6 +384,21 @@ def standby_scenarios(img_path, label, base_path=None):
     check("six bytes (%s): still in standby" % SWITCH_ON.hex(" "), r.crash is None and not r.on)
     if base_path:
         check("base: the same six bytes switch it on", six(base_path).on)
+
+    def volume(path):
+        r, _ = standby(path)
+        r.send(VOLUME_5)
+        stayed_off = r.crash is None and not r.on
+        r.press(NEC_POWER, 10.0)
+        return r, stayed_off and r.on
+    r, ok = volume(img_path)
+    check("the real amp's check (%s), then Power: as without it" % VOLUME_5.hex(" "), ok and not compare(r, quiet),
+          str(compare(r, quiet)))
+    if base_path:
+        b, ok = volume(base_path)
+        now, before = ([x.e.iram[a] for a in SETTINGS] for x in (b, quiet))
+        check("base: the same eight bytes set the volume to 5 and change no other setting",
+              ok and now == [5] + before[1:] and before[0] != 5, "(volume %d, was %d)" % (now[0], before[0]))
 
     def dsd(path):
         r, _ = standby(path)

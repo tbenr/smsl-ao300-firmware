@@ -10,8 +10,21 @@ running firmware. The standalone image is stock plus the fix; the RESET page sho
 
 ## Status
 
-Emulator only: no image with this fix has been on an amp. No theme includes it yet. See
-`docs/status.md`.
+On one amp, another owner's, since 2026-12-31 (their report): the check below passes. No theme
+includes it yet. See `docs/status.md`.
+
+## Check it on an amp
+
+Eight bytes show the bug and the fix, without any LED software:
+
+1. Set the speaker volume to anything but 5 and put the amp in standby.
+2. Send `FF 01 00 03 04 BA 05 FF` to the amp's serial port, at 115200 baud, 8N1.
+3. Switch the amp on with the remote.
+
+Stock comes back with volume 5, and with the fix the volume is unchanged. The first FF ends
+whatever came before. `BA` sets the index so that `05` lands on RAM 0x31, the speaker volume, and
+the last FF sets the index back, so no other setting changes. On that other owner's amp the
+volume was 5 with the firmware it had before, and stayed at 11 with `uo1`.
 
 ## The bug
 
@@ -112,6 +125,8 @@ to take its bytes before this fix drops them.
 - **Full firmware, stock and fix side by side**, on models of the EEPROM and the I2C bus.
   LED data is 60 random colours, 30 times a second, at 115200 baud.
   - The six bytes in standby: stock switches on, the fix stays in standby.
+  - The eight bytes of the check above: stock comes back with volume 5 and every other setting
+    kept, the fix as without them.
   - `02 02 FF` in standby, then Power: stock sets the DAC up for DSD (format code 0xD2, registers
     0x070002 and 0x070004 among others). The fix ends up as without the message.
   - LED data for 5 s in standby, then Power, and LED data from the first moment of a cold

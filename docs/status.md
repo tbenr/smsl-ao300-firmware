@@ -26,6 +26,7 @@ theirs. Shas are the first eight digits of the image's sha256; the full values a
 | Phosphor Panel | home, volume page, fades; the dot-matrix name reads well | pp1, 2026-10-10 | pp2, 2026-10-10 | — |
 | auto-switch, stage 1 | from Optical with nothing playing, the amp went to HDMI about a second after the TV woke | as1, 2026-10-05 | as1, 2026-10-05 | yes (as1) |
 | probe | the register dump arrives as the emulator predicted; the amp is unaffected | pr2, 2026-10-05 | pr3, 2026-10-05 | yes (pr1 to pr3) |
+| fix-uart-overflow (another owner's amp, their report) | the eight bytes of its README's check, in standby: volume 5 with the firmware the amp had before, volume 11 kept with the fix | uo1, 2026-12-31 | uo1, 2026-12-31 | yes |
 
 ## B. Images flashed
 
@@ -61,6 +62,7 @@ flasher on another computer, through `tools/flash/ser2net/`.
 | 2026-10-10 | `v1.4 tbenr pp1` | `38a1499e` | RFC 2217 | works; left edge of O and C cut in the dot matrix |
 | 2026-10-10 | `v1.4 tbenr pp2` | `f5ca8bba` | RFC 2217 | the edges look right |
 | 2026-11-14 | `v1.4 tbenr hn19` | `8cf34756` | RFC 2217 | everything works: RESET page, power commands, wake on input |
+| 2026-12-31 | `v1.4 tbenr uo1` | `f37562d9` | rebuilt updater, Windows | another owner's amp, their report: the RESET page shows the version, colour and input are as before, the fix works |
 
 Before 2026-10-05 every flash was direct; the RFC 2217 route was first used that day, for
 hn17.
@@ -68,8 +70,7 @@ hn17.
 ## C. Built and emulator-verified, no flash on record
 
 - **Standalone fixes:** direct-select ds2 to ds4, fast2, fast3, fix-auto-off aof1 to aof3,
-  strings str1 to str3, start-volume sv1, fix-volume-pop vp1, fix-menu-input mi1,
-  fix-uart-overflow uo1 (in no theme yet, so its code has not been on an amp at all).
+  strings str1 to str3, start-volume sv1, fix-volume-pop vp1, fix-menu-input mi1.
 - **House Numerals:** hn2, hn3, hn4, hn6, hn6.1, hn14 (as that image), hn18.
 - **Phosphor Panel:** pp3, pp4. pp4 is pp2 rebuilt on direct-select ds3 and then ds4; nothing
   of the theme changed.
@@ -85,4 +86,5 @@ hn17.
 | A rebuilt Windows updater (made by hand with `stc_release.py rebuild`) | starts and validates its image on Windows | 2026-09-28 |
 | A rebuilt Windows updater flashing an amp | done on the author's amp; the image and the date were not recorded | confirmed 2026-11-14 |
 | The same, on another amp | one other owner flashed their amp from Windows with a rebuilt updater (their report; image and date not recorded) | noted 2026-11-14 |
+| The same, on a second owner's amp | uo1 from Windows 11, with an updater made by `rebuild_updater`, the function behind the installer's menu item (their report and the updater's log). The log shows the low-voltage reset threshold at 2.70 V before and 3.00 V after, every other option unchanged | 2026-12-31 |
 | An updater made by the installer's menu item, flashing an amp | not on record: the item dates from 2026-11-13, and its output is checked to unpack back to the image byte for byte | — |

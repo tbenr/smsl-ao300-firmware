@@ -140,7 +140,7 @@ only what the installer needs.
 Features that no installer image contains: [auto-switch](features/auto-switch/README.md)
 (experimental: to HDMI when the TV comes on),
 [fix-uart-overflow](features/fix-uart-overflow/README.md) (data that a computer sends to the
-update port no longer upsets the amp; not tried on an amp yet),
+update port no longer upsets the amp; tried on one amp so far),
 [probe](features/probe/README.md) (a read-only register dump for research) and the notes on a
 stock display bug,
 [status-line-flicker](features/status-line-flicker/NOTES.md).
