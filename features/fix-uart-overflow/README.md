@@ -24,7 +24,8 @@ Eight bytes show the bug and the fix, without any LED software:
 Stock comes back with volume 5, and with the fix the volume is unchanged. The first FF ends
 whatever came before. `BA` sets the index so that `05` lands on RAM 0x31, the speaker volume, and
 the last FF sets the index back, so no other setting changes. On that other owner's amp the
-volume was 5 with the firmware it had before, and stayed at 11 with `uo1`.
+volume was 5 with the firmware it had before, and stayed at 11 with `uo1`. Sound over USB is
+normal there, and the format and sample rate shown are right, so the XMOS messages still arrive.
 
 ## The bug
 
