@@ -116,7 +116,7 @@ This firmware runs on the author's amplifier: House Numerals `hn19` since 2026-1
 Phosphor Panel `pp2` for the month before it. The current Phosphor Panel build (`pp4`) adds
 only the power and wake commands to `pp2`; it is tested in the emulator and has not been on
 an amp. Flashing has been done from macOS and from Linux with the installer's flasher, and
-from Windows with a rebuilt updater, on the author's amp and on one other owner's.
+from Windows with a rebuilt updater, on the author's amp and on two other owners'.
 [docs/status.md](docs/status.md) lists what was verified on hardware and when.
 
 ## For developers
@@ -138,8 +138,11 @@ only what the installer needs.
 | How each feature works | `features/<name>/README.md` |
 
 Features that no installer image contains: [auto-switch](features/auto-switch/README.md)
-(experimental: to HDMI when the TV comes on), [probe](features/probe/README.md) (a read-only
-register dump for research) and the notes on a stock display bug,
+(experimental: to HDMI when the TV comes on),
+[fix-uart-overflow](features/fix-uart-overflow/README.md) (data that a computer sends to the
+update port no longer upsets the amp; tried on one amp so far),
+[probe](features/probe/README.md) (a read-only register dump for research) and the notes on a
+stock display bug,
 [status-line-flicker](features/status-line-flicker/NOTES.md).
 
 ## Licence

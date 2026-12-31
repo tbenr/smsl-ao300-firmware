@@ -128,6 +128,7 @@ KNOWN_IMAGES = {
     "cc2292e7f6f18b85e10957b666e653078e186ac70ac903969655b0429f12011b": "fast-lcd fast3 + Phosphor Panel pp4 (pp3 on direct-select v4: an input command in standby powers on, on that input) + the six fixes, 'v1.4 tbenr pp4' (features/phosphor-panel/build/flash_phosphor_panel.bin)",
     "8e0602f5827374b65b891148d202e3bd0ee2aac692a1491d6856feb4a20b0b7d": "stock + auto-switch stage 1 as4 (as3 on direct-select v4: an input command in standby powers on, on that input) + the six fixes, 'v1.4 tbenr as4' (features/auto-switch/build/flash_autoswitch.bin)",
     "0fc654e4a109b087ef30807f59442182377e37e04671e45df4bc61568c7a5620": "stock + probe pr5 (pr4 on direct-select v4: an input command in standby powers on, on that input) + the six fixes, 'v1.4 tbenr pr5' (features/probe/build/flash_probe.bin)",
+    "f37562d9e461c87df8cb4f01e5a30c1f23802fef38d46e5c1cae4bef8c7577b9": "stock + fix-uart-overflow only (uart1_isr drops what arrives on the update port and stores two bytes a message from the XMOS), 'v1.4 tbenr uo1' (features/fix-uart-overflow/build/flash_fixuartoverflow.bin)",
 }
 
 

@@ -91,9 +91,9 @@ in standby and press Source on the remote, or power it up from cold. It needs Wi
 in a VM with the amp's USB serial port passed through.
 
 A rebuilt updater contains SMSL's program and firmware code. It is for your own amp: do not
-share it, and it never goes into git or into a bundle. Two amps have been flashed through a
-rebuilt updater; none of those flashes is on record with its image and date, and none is
-known to have used an updater made by the installer's menu item ([status.md](status.md)).
+share it, and it never goes into git or into a bundle. Three amps have been flashed through a
+rebuilt updater. One of those flashes is on record with its image and date; none is known to
+have used an updater made by the installer's menu item itself ([status.md](status.md)).
 
 ## Layout
 
@@ -148,6 +148,7 @@ features/                       one folder per feature
   direct-select/                fix: input selection and power over IR
   fix-auto-off/                 fix: Dimmer Auto OFF also times out after a cold power-up
   fix-menu-input/               fix: an input chosen in the menu, without the supply cycle
+  fix-uart-overflow/            fix: bytes on the update port no longer overwrite RAM
   fix-volume-pop/               fix: no pop from the volume keys without a signal
   start-volume/                 fix: the volume at power-on capped at build-time limits
   strings/                      fix: stock texts corrected in place
@@ -208,6 +209,7 @@ stock                       85e8ac50…
 │         + fix-menu-input  fix linked into phosphor-panel
 ├── fix-auto-off            'v1.4 tbenr aof3'   0x9680..0x969D  1fb64470… known  [fix, hook 0x55B9; included by auto-switch, house-numerals, phosphor-panel, probe]
 ├── fix-menu-input          'v1.4 tbenr mi1'    0x9650..0x9675  693bdef6… known  [fix, hook 0x5892; included by auto-switch, house-numerals, phosphor-panel, probe]
+├── fix-uart-overflow       'v1.4 tbenr uo1'    0x9640..0x964E  f37562d9… known  [fix, patch 0x5605; included by none yet]
 ├── fix-volume-pop          'v1.4 tbenr vp1'    0x96D6..0x96FC  e2075861… known  [fix, hook 0x0F4A, patch 0x0D0F, patch 0x0D8F, patch 0x0E36, patch 0x0EDE; included by auto-switch, house-numerals, phosphor-panel, probe]
 ├── probe                   'v1.4 tbenr pr5'    0xF100..0xF37F  0fc654e4… known  [fix, hook 0x3DA9; included by none yet]
 │     + direct-select       fix linked into probe
@@ -353,6 +355,8 @@ checks, in that feature's image, what must stay true wherever it is built on or 
   pin and leave the NJW1194 and the DAC muted; the signal then unmutes at the new volume.
 - fix-menu-input: an input chosen in the menu leaves P4.0 and the chip setup alone, and the
   amp sees the same events as after the Source key.
+- fix-uart-overflow: no byte on the update port, in standby or during a cold power-up, changes
+  anything, and the UART1 handler writes nothing outside its buffer.
 
 ## Flashing by hand
 
